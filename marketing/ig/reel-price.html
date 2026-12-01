@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="m3-base.css">
+<style>
+  body { width: 1080px; height: 1920px; }
+  .b1 { width: 760px; height: 760px; left: -300px; top: -280px; background: var(--tc); animation: drift1 15.5s linear both; }
+  .b2 { width: 1100px; height: 1100px; right: -520px; top: 900px; background: #E8DEF8; animation: drift2 15.5s linear both; }
+  @keyframes drift1 { to { transform: translate(60px, 90px); } }
+  @keyframes drift2 { to { transform: translate(-80px, -120px); } }
+
+  .top { position: absolute; left: 72px; right: 72px; top: 150px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  @keyframes sin { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sout { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-40px); } }
+  .sA { animation: sin .01s linear 0s both, sout .4s ease-in 3.5s forwards; }
+  .sB { animation: sin .3s ease-out 3.9s both, sout .4s ease-in 7.7s forwards; }
+  .sC { animation: sin .3s ease-out 7.9s both, sout .4s ease-in 12.4s forwards; }
+  .sD { animation: sin .3s ease-out 12.8s both; }
+
+  .in { animation: up .8s var(--ease) var(--d) both; }
+  @keyframes up { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+  .pop { animation: pop .5s var(--ease) var(--d) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+
+  .abs { position: absolute; left: 72px; right: 72px; }
+  h1 { font-size: 118px; }
+  .label { height: 64px; padding: 0 30px; border-radius: 32px; font-size: 32px; }
+  .label .ms { font-size: 36px; }
+
+  /* A */
+  .sA .chat { top: 470px; display: flex; flex-direction: column; gap: 28px; }
+  .sA .bub .av { width: 84px; height: 84px; font-size: 36px; }
+  .sA .bub .tx { font-size: 46px; padding: 26px 34px; border-radius: 38px 38px 38px 10px; }
+  .sA .bub.me .tx { border-radius: 38px 38px 10px 38px; }
+  .sA .bub .tx b { font-size: 26px; margin-bottom: 6px; }
+  .sA .x { position: absolute; left: 368px; top: 160px; width: 76px; height: 76px; border-radius: 50%; background: var(--err); color: #fff; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .sA .x .ms { font-size: 50px; }
+
+  /* B */
+  .tl { top: 640px; display: flex; flex-direction: column; gap: 26px; }
+  .tl .row { display: flex; gap: 28px; align-items: center; background: var(--s); border-radius: 36px; padding: 32px 36px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .tl .row.tc { background: var(--tc); box-shadow: none; }
+  .tl .ic { width: 96px; height: 96px; border-radius: 26px; background: var(--pc); color: var(--onpc); display: grid; place-items: center; flex: none; }
+  .tl .row.tc .ic { background: var(--t); color: #fff; }
+  .tl .ic .ms { font-size: 54px; }
+  .tl .time { font-size: 30px; font-weight: 700; color: var(--p); margin-bottom: 4px; }
+  .tl .row.tc .time { color: var(--t); }
+  .tl .what { font-size: 42px; font-weight: 640; line-height: 1.15; }
+
+  .tl-foot { top: 1250px; font-size: 44px; font-weight: 600; line-height: 1.25; color: var(--onv); }
+  .tl-foot b { color: var(--t); }
+  .fade-out { animation: fo .25s ease-in 11.35s forwards; }
+  @keyframes fo { to { opacity: 0; } }
+  /* C */
+  .phwrap { position: absolute; left: 240px; top: 600px; width: 448px; height: 790px; transform: scale(1.34); transform-origin: top left; }
+  .phwrap .phone { left: 0; top: 0; width: 448px; height: 790px; }
+  .press { animation: press .6s ease-in-out 11.0s both; }
+  @keyframes press { 0%,100% { transform: scale(1); } 40% { transform: scale(.94); filter: brightness(1.15); } }
+  .snack { position: absolute; left: 14px; right: 14px; bottom: 120px; background: var(--inv); color: var(--oninv); border-radius: 10px; padding: 14px 16px; font-size: 15px; font-weight: 560; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,.25); --d: 11.5s; }
+  .snack .ms { color: #b9f6ca; font-size: 20px; }
+  .tap { position: absolute; left: 196px; top: 590px; width: 56px; height: 56px; border-radius: 50%; background: rgba(103,80,164,.35); border: 3px solid rgba(255,255,255,.9); animation: tap .9s ease-out 10.8s both; }
+  @keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 30% { opacity: 1; transform: scale(1); } 70% { opacity: 1; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.3); } }
+
+  /* D */
+  .sD .center { position: absolute; left: 72px; right: 72px; top: 420px; text-align: left; }
+  .sD h1 { font-size: 112px; margin-bottom: 36px; }
+  .sD .sub { font-size: 46px; font-weight: 600; color: var(--onv); display: flex; align-items: center; gap: 14px; margin-bottom: 60px; }
+  .sD .sub .ms { color: var(--p); font-size: 52px; }
+  .offer { background: var(--pc); border-radius: 40px; padding: 40px 44px; display: flex; gap: 30px; align-items: center; margin-bottom: 40px; }
+  .offer .ic { width: 110px; height: 110px; border-radius: 30px; background: var(--p); color: #fff; display: grid; place-items: center; flex: none; }
+  .offer .ic .ms { font-size: 62px; }
+  .offer b { display: block; font-size: 46px; color: var(--onpc); margin-bottom: 8px; letter-spacing: -.5px; }
+  .offer span { font-size: 34px; color: #4a3a73; }
+  .hint { background: var(--inv); color: var(--oninv); border-radius: 40px; padding: 36px 44px; font-size: 40px; font-weight: 560; line-height: 1.3; display: flex; gap: 24px; align-items: center; }
+  .hint .ms { font-size: 56px; color: #d0bcff; }
+  .hint em { font-style: normal; color: #d0bcff; font-weight: 760; }
+</style></head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="top">
+    <div class="logo"><div class="mark">P</div><div class="word">PIZHAMA</div></div>
+    <div class="chip-out"><span class="ms">location_on</span>Актобе</div>
+  </div>
+
+  <!-- A: the question -->
+  <div class="scene sA">
+    <div class="abs label in" style="top:340px; right:auto; --d:.1s"><span class="ms">forum</span>Знакомо?</div>
+    <div class="abs chat">
+      <div class="bub in" style="--d:.35s"><div class="av" style="background:var(--tc);color:var(--ontc)">А</div><div class="tx"><b>Клиентка</b>Сколько стоит маникюр? 💅</div></div>
+      <div class="bub me in" style="--d:1.15s"><div class="av" style="background:var(--pc);color:var(--onpc)">S</div><div class="tx"><b>Салон</b>Цена в директ 😉</div></div>
+      <div class="x pop" style="--d:1.9s"><span class="ms">close</span></div>
+    </div>
+    <h1 class="abs in" style="top:1010px; --d:2.2s">«Цена<br>в директ» —<br><span class="em">минус клиент</span></h1>
+  </div>
+
+  <!-- B: while you reply -->
+  <div class="scene sB">
+    <h1 class="abs in" style="top:330px; --d:4.0s">Пока вы<br><span class="em">отвечаете…</span></h1>
+    <div class="abs tl">
+      <div class="row in" style="--d:4.5s"><div class="ic"><span class="ms">chat</span></div><div><div class="time">14:02</div><div class="what">Спросила цену в директе</div></div></div>
+      <div class="row in" style="--d:5.3s"><div class="ic"><span class="ms">hourglass_bottom</span></div><div><div class="time">15:40</div><div class="what">Ответа всё ещё нет</div></div></div>
+      <div class="row tc in" style="--d:6.1s"><div class="ic"><span class="ms">directions_walk</span></div><div><div class="time">15:41</div><div class="what">Записалась туда, где цена на сайте</div></div></div>
+    </div>
+    <div class="abs tl-foot in" style="--d:6.5s">Клиенту проще уйти к другим,<br>чем <b>ждать ответа</b></div>
+  </div>
+
+  <!-- C: the site -->
+  <div class="scene sC">
+    <h1 class="abs in" style="top:300px; --d:8.0s">А на сайте —<br><span class="em">цена на виду</span></h1>
+    <div class="phwrap in" style="--d:8.3s">
+      <div class="phone"><div class="screen">
+        <div class="sbar"><span>14:02</span><span class="cam"></span><span><span class="ms">signal_cellular_alt</span> <span class="ms">battery_full</span></span></div>
+        <div class="url"><span class="ms">lock</span>vash-salon.kz/price</div>
+        <div class="site-h">Студия «Лаванда»<span class="ms">menu</span></div>
+        <div class="cats"><span class="on"><span class="ms">check</span>Ногти</span><span>Волосы</span><span>Брови</span><span>Уход</span></div>
+        <div class="prices">
+          <div class="pr in" style="--d:8.4s"><div class="pi"><span class="ms">back_hand</span></div><div class="nm">Маникюр + покрытие<small>1 ч 30 мин</small></div><div class="cost">6 000 ₸</div></div>
+          <div class="pr in" style="--d:8.55s"><div class="pi"><span class="ms">footprint</span></div><div class="nm">Педикюр + покрытие<small>1 ч 45 мин</small></div><div class="cost">8 000 ₸</div></div>
+          <div class="pr in" style="--d:8.7s"><div class="pi"><span class="ms">auto_awesome</span></div><div class="nm">Наращивание ногтей<small>2 ч 30 мин</small></div><div class="cost">10 000 ₸</div></div>
+          <div class="pr in" style="--d:8.85s"><div class="pi"><span class="ms">palette</span></div><div class="nm">Дизайн, 1 ноготь<small>10 мин</small></div><div class="cost">500 ₸</div></div>
+          <div class="pr in" style="--d:9.0s"><div class="pi"><span class="ms">cleaning_services</span></div><div class="nm">Снятие покрытия<small>20 мин</small></div><div class="cost">1 000 ₸</div></div>
+        </div>
+        <div class="btn press"><span class="ms">event_available</span>Записаться онлайн</div>
+        <div class="meta fade-out"><span class="ms">location_on</span>Актобе · ежедневно 9:00–21:00</div>
+        <div class="spacer"></div>
+        <div class="navbar">
+          <div><span class="ms">home</span>Главная</div>
+          <div class="on"><span class="ms">sell</span>Прайс</div>
+          <div><span class="ms">photo_library</span>Работы</div>
+          <div><span class="ms">call</span>Контакты</div>
+        </div>
+        <div class="gbar"><i></i></div>
+        <div class="snack in"><span class="ms">check_circle</span>Вы записаны: пятница, 15:00 · маникюр</div>
+      </div></div>
+      <div class="tap"></div>
+    </div>
+  </div>
+
+  <!-- D: end card -->
+  <div class="scene sD">
+    <div class="center">
+      <h1 class="in" style="--d:12.9s">Сайт с прайсом<br><span class="em">и записью онлайн</span></h1>
+      <div class="sub in" style="--d:13.2s"><span class="ms">bolt</span>от 3 дней · Актобе</div>
+      <div class="offer in" style="--d:13.5s"><div class="ic"><span class="ms">brush</span></div><div><b>Дизайн главной — бесплатно</b><span>Покажем ваш будущий сайт до оплаты</span></div></div>
+      <div class="hint in" style="--d:13.9s"><span class="ms">send</span><div>Напишите <em>«прайс»</em> в Direct — ссылка на WhatsApp в шапке профиля</div></div>
+    </div>
+  </div>
+</body></html>
