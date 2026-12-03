@@ -1,5 +1,6 @@
 // Render an HTML post to PNG, or an animated HTML reel to MP4 (frame-by-frame, deterministic).
 // node render.mjs post  post-price.html  out/post-price.png
+// node render.mjs wide  cover-gbp.html  out/cover-gbp.png   (1600x900)
 // node render.mjs video reel-price.html  out/reel-price.mp4  [seconds=15.5] [fps=30]
 // node render.mjs frame reel-price.html  out/frame.png  <second>
 import puppeteer from 'puppeteer-core';
@@ -13,7 +14,7 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--hide-scrollbars'] });
 const page = await browser.newPage();
 const isPost = mode === 'post';
-await page.setViewport({ width: 1080, height: isPost ? 1350 : 1920, deviceScaleFactor: 1 });
+await page.setViewport({ width: mode === 'wide' ? 1600 : 1080, height: isPost ? 1350 : (mode === 'wide' ? 900 : 1920), deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(path.resolve(html)).href, { waitUntil: 'networkidle0' });
 await page.evaluate(async () => { await document.fonts.ready; });
 
@@ -21,7 +22,7 @@ const seek = (t) => page.evaluate((ms) => {
   for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
 }, t * 1000);
 
-if (isPost) {
+if (isPost || mode === 'wide') {
   await page.screenshot({ path: out });
 } else if (mode === 'frame') {
   await seek(Number(a1)); await page.screenshot({ path: out });
