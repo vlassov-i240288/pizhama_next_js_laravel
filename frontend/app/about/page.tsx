@@ -1,58 +1,64 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Users, Target, Award, Rocket, Heart, Zap } from "lucide-react"
+import { ArrowRight, Target, Rocket, Heart, Zap, MessageCircle, Palette, Code2, LifeBuoy, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { stats, siteConfig } from "@/lib/site-config"
+import { siteConfig } from "@/lib/site-config"
 import { CTASection } from "@/components/sections/cta"
 
 export const metadata: Metadata = {
   title: "О компании",
-  description: "PIZHAMA — экспертное digital-агентство. 6 лет опыта, 150+ проектов, команда senior-специалистов. Разработка сайтов, CRM систем и AI решений.",
-  keywords: ["о компании", "digital агентство", "команда разработчиков", "веб-студия Казахстан"],
+  description: "PIZHAMA — веб-студия в Актобе, работаем с 2020 года. Сайты под ключ, онлайн-запись, WhatsApp-боты и CRM для бизнеса. Лендинг от 3 дней, дизайн главной — бесплатно до оплаты.",
+  keywords: ["о компании", "веб-студия Актобе", "разработка сайтов в Актобе", "PIZHAMA"],
   alternates: {
     canonical: `${siteConfig.url}/about`,
   },
 }
 
+// Only verifiable facts here: founding year, our offer and working hours.
+const facts = [
+  { value: "2020", label: "Работаем с этого года" },
+  { value: "3 дня", label: "Запуск лендинга" },
+  { value: "0 ₸", label: "Дизайн главной до оплаты" },
+  { value: "9–22", label: "На связи ежедневно" },
+]
+
 const values = [
   {
     icon: Target,
-    title: "Результат важнее процесса",
-    description: "Фокусируемся на бизнес-целях клиента, а не на количестве написанного кода",
+    title: "Сайт должен приводить клиентов",
+    description: "Делаем не «красиво ради красоты», а так, чтобы посетитель понял цену, доверился и оставил заявку",
   },
   {
     icon: Zap,
-    title: "Скорость без компромиссов",
-    description: "Быстрая разработка с сохранением качества благодаря отлаженным процессам",
+    title: "Быстро",
+    description: "Лендинг запускаем за 3 дня, на сообщения отвечаем в рабочее время без долгих пауз",
   },
   {
     icon: Heart,
-    title: "Партнерство, не подряд",
-    description: "Становимся частью команды клиента, разделяем ответственность за результат",
+    title: "Честно",
+    description: "Сначала показываем дизайн главной страницы бесплатно, оплата — только если вам нравится",
   },
   {
     icon: Rocket,
-    title: "Инновации в основе",
-    description: "Первыми внедряем новые технологии, чтобы дать клиентам конкурентное преимущество",
+    title: "Не бросаем после запуска",
+    description: "Поддерживаем и дорабатываем сайт, остаёмся на связи после запуска",
   },
 ]
 
-const team = [
-  { role: "Frontend разработчики", count: "8" },
-  { role: "Backend разработчики", count: "6" },
-  { role: "AI/ML инженеры", count: "4" },
-  { role: "UI/UX дизайнеры", count: "3" },
-  { role: "Project менеджеры", count: "3" },
-  { role: "QA инженеры", count: "2" },
+const steps = [
+  { icon: MessageCircle, title: "Заявка", desc: "Пишете в WhatsApp или оставляете заявку на сайте. Разбираемся в задаче и бесплатно оцениваем проект." },
+  { icon: Palette, title: "Дизайн главной — бесплатно", desc: "Показываем, как будет выглядеть ваш сайт, ещё до оплаты." },
+  { icon: Code2, title: "Разработка", desc: "Делаем сайт под телефон, подключаем заявки в WhatsApp, онлайн-запись, оплату или CRM — что нужно бизнесу." },
+  { icon: LifeBuoy, title: "Запуск и поддержка", desc: "Публикуем сайт на вашем домене и остаёмся на связи: правки, доработки, поддержка." },
 ]
 
-const timeline = [
-  { year: "2016", event: "Основание компании", desc: "Начали с разработки лендингов и корпоративных сайтов" },
-  { year: "2018", event: "Первые enterprise проекты", desc: "Запустили направление CRM/ERP разработки" },
-  { year: "2020", event: "Масштабирование", desc: "Команда выросла до 15 человек, открыли офис в Актобе" },
-  { year: "2023", event: "AI направление", desc: "Запустили практику AI решений и чат-ботов" },
-  { year: "2024", event: "Международный рост", desc: "Вышли на рынки СНГ и Европы, 50+ enterprise клиентов" },
+const projects: { name: string; city: string; desc: string; url?: string }[] = [
+  { name: "Фляжка", city: "Актобе", desc: "Сайт магазина оборудования: каталог, галерея, отзывы и заявки в WhatsApp", url: "https://flyazhka-aktobe.vercel.app/" },
+  { name: "Спасибокс", city: "Актобе", desc: "Сайт сервиса продуктовых боксов" },
+  { name: "GLCompany", city: "Алматы", desc: "Корпоративный сайт компании: продукция, отзывы, документы", url: "https://glcompany.kz/" },
 ]
+
+const tech = ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "Node.js"]
 
 export default function AboutPage() {
   return (
@@ -62,38 +68,35 @@ export default function AboutPage() {
         <div className="max-w-4xl mb-20">
           <span className="text-primary font-medium mb-4 block">О компании</span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 text-balance">
-            Технологический партнер для амбициозного бизнеса
+            Веб-студия в Актобе с 2020 года
           </h1>
           <p className="text-xl text-muted-foreground mb-8">
-            PIZHAMA — это команда из 25+ специалистов, которая создает цифровые продукты 
-            для компаний, готовых расти. Мы не просто пишем код — мы решаем бизнес-задачи 
-            с помощью технологий.
+            PIZHAMA делает сайты под ключ, онлайн-запись, WhatsApp- и Telegram-ботов и CRM
+            для малого и среднего бизнеса. Работаем в Актобе и удалённо по всему Казахстану.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button size="lg" className="gap-2" asChild>
               <Link href="/contacts">
-                Начать проект
+                Обсудить проект
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </Button>
           </div>
         </div>
 
-        {/* Stats */}
+        {/* Facts */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
-          {stats.map((stat) => (
-            <div key={stat.label} className="glass rounded-xl p-6 text-center">
-              <div className="text-3xl sm:text-4xl font-bold gradient-text mb-2">
-                {stat.value}
-              </div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+          {facts.map((fact) => (
+            <div key={fact.label} className="glass rounded-xl p-6 text-center">
+              <div className="text-3xl sm:text-4xl font-bold gradient-text mb-2">{fact.value}</div>
+              <div className="text-sm text-muted-foreground">{fact.label}</div>
             </div>
           ))}
         </div>
 
         {/* Values */}
         <div className="mb-20">
-          <h2 className="text-3xl font-bold mb-8">Наши ценности</h2>
+          <h2 className="text-3xl font-bold mb-8">Как мы думаем</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value) => (
               <div key={value.title} className="glass rounded-xl p-6">
@@ -107,71 +110,57 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Team Composition */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 mb-20 items-center">
-          <div>
-            <h2 className="text-3xl font-bold mb-4">Команда экспертов</h2>
-            <p className="text-muted-foreground mb-6">
-              Средний опыт в команде — 6 лет. Каждый специалист проходит 
-              строгий отбор и постоянно развивается. Мы инвестируем в обучение 
-              и сертификации.
-            </p>
-            <div className="flex items-center gap-4 mb-4">
-              <Users className="h-5 w-5 text-primary" />
-              <span className="font-semibold">25+ специалистов в штате</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <Award className="h-5 w-5 text-primary" />
-              <span className="font-semibold">Средний опыт 6 лет</span>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {team.map((item) => (
-              <div key={item.role} className="glass rounded-xl p-4">
-                <div className="text-2xl font-bold gradient-text">{item.count}</div>
-                <div className="text-sm text-muted-foreground">{item.role}</div>
+        {/* Process */}
+        <div className="mb-20">
+          <h2 className="text-3xl font-bold mb-8">Как мы работаем</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {steps.map((step, index) => (
+              <div key={step.title} className="glass rounded-xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-3 rounded-xl bg-primary/10 text-primary">
+                    <step.icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-primary font-bold">{index + 1}</span>
+                </div>
+                <h3 className="font-semibold mb-2">{step.title}</h3>
+                <p className="text-sm text-muted-foreground">{step.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Timeline */}
+        {/* Real projects */}
         <div className="mb-20">
-          <h2 className="text-3xl font-bold mb-8">История развития</h2>
-          <div className="relative">
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border" />
-            <div className="space-y-8">
-              {timeline.map((item, index) => (
-                <div
-                  key={item.year}
-                  className={`relative flex items-start gap-8 ${
-                    index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                  }`}
-                >
-                  <div className={`flex-1 ${index % 2 === 0 ? "md:text-right" : ""}`}>
-                    <div className="glass rounded-xl p-6 inline-block text-left">
-                      <div className="text-primary font-bold text-lg mb-1">{item.year}</div>
-                      <div className="font-semibold mb-1">{item.event}</div>
-                      <div className="text-sm text-muted-foreground">{item.desc}</div>
-                    </div>
-                  </div>
-                  <div className="absolute left-4 md:left-1/2 w-3 h-3 rounded-full bg-primary -translate-x-1/2 mt-2" />
-                  <div className="flex-1 hidden md:block" />
+          <h2 className="text-3xl font-bold mb-8">Проекты клиентов</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {projects.map((project) => (
+              <a
+                key={project.name}
+                href={project.url}
+                target={project.url ? "_blank" : undefined}
+                rel={project.url ? "noopener noreferrer" : undefined}
+                className={`glass rounded-xl p-6 ${project.url ? "hover:bg-primary/5 transition-colors" : ""}`}
+              >
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                  <MapPin className="h-4 w-4 text-primary" />
+                  {project.city}
                 </div>
-              ))}
-            </div>
+                <h3 className="font-semibold text-lg mb-2">{project.name}</h3>
+                <p className="text-sm text-muted-foreground">{project.desc}</p>
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Certifications */}
+        {/* Tech */}
         <div className="glass-strong rounded-2xl p-8 lg:p-12 text-center">
-          <h2 className="text-2xl font-bold mb-4">Технологическая экспертиза</h2>
+          <h2 className="text-2xl font-bold mb-4">На чём делаем</h2>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Наша команда имеет официальные сертификации от ведущих технологических компаний
+            Современный стек: сайты быстро открываются с телефона, хорошо индексируются в Google и легко дорабатываются
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 opacity-70">
-            {["AWS Certified", "Google Cloud", "Meta Business", "OpenAI", "Vercel"].map((cert) => (
-              <span key={cert} className="text-lg font-semibold">{cert}</span>
+          <div className="flex flex-wrap items-center justify-center gap-6 opacity-80">
+            {tech.map((item) => (
+              <span key={item} className="text-lg font-semibold">{item}</span>
             ))}
           </div>
         </div>
