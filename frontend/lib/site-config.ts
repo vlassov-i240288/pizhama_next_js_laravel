@@ -360,7 +360,7 @@ export const testimonials = [
 export const stats = [
   { value: "150+", label: "Проектов реализовано" },
   { value: "50+", label: "Enterprise клиентов" },
-  { value: "8 лет", label: "На рынке" },
+  { value: "6 лет", label: "На рынке" },
   { value: "98%", label: "Клиентов довольны" },
 ] as const
 

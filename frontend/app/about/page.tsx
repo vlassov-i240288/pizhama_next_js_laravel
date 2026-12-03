@@ -7,7 +7,7 @@ import { CTASection } from "@/components/sections/cta"
 
 export const metadata: Metadata = {
   title: "О компании",
-  description: "PIZHAMA — экспертное digital-агентство. 8 лет опыта, 150+ проектов, команда senior-специалистов. Разработка сайтов, CRM систем и AI решений.",
+  description: "PIZHAMA — экспертное digital-агентство. 6 лет опыта, 150+ проектов, команда senior-специалистов. Разработка сайтов, CRM систем и AI решений.",
   keywords: ["о компании", "digital агентство", "команда разработчиков", "веб-студия Казахстан"],
   alternates: {
     canonical: `${siteConfig.url}/about`,

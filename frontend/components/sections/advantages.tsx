@@ -27,7 +27,7 @@ const advantages = [
   {
     icon: Award,
     title: "Доказанная экспертиза",
-    description: "150+ проектов, 50+ enterprise клиентов, 8 лет на рынке — результаты говорят сами за себя",
+    description: "150+ проектов, 50+ enterprise клиентов, 6 лет на рынке — результаты говорят сами за себя",
   },
   {
     icon: Headphones,
