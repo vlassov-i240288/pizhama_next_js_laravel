@@ -24,7 +24,7 @@ export function HeroSection() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium mb-8">
               <Sparkles className="h-4 w-4 text-primary" />
-              Enterprise Digital Agency
+              Веб-студия в Актобе
             </span>
           </motion.div>
 
@@ -35,9 +35,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-balance"
           >
-            Создаем{" "}
-            <span className="gradient-text">цифровые продукты</span>
-            {" "}для лидеров рынка
+            Разработка сайтов{" "}
+            <span className="gradient-text">в Актобе</span>
+            {" "}под ключ
           </motion.h1>
 
           {/* Subheadline */}
@@ -47,9 +47,9 @@ export function HeroSection() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 text-pretty"
           >
-            Разрабатываем сайты, CRM/ERP системы и внедряем AI решения 
-            для автоматизации бизнеса. От стартапа до enterprise — 
-            технологический партнер, которому доверяют.
+            Лендинги, сайты с онлайн-записью, интернет-магазины, CRM и AI чат-боты
+            для бизнеса. Лендинг запускаем за 3 дня, дизайн главной страницы
+            покажем бесплатно — до оплаты.
           </motion.p>
 
           {/* CTA Buttons */}

@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Digital-агентство | Разработка сайтов, CRM, AI решения`,
+    default: `Разработка сайтов в Актобе под ключ — ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Digital-агентство | Разработка сайтов, CRM, AI решения`,
+    title: `Разработка сайтов в Актобе под ключ — ${siteConfig.name}`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Digital-агентство`,
+    title: `Разработка сайтов в Актобе — ${siteConfig.name}`,
     description: siteConfig.description,
   },
   verification: {

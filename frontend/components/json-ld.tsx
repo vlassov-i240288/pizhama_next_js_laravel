@@ -39,10 +39,26 @@ export const organizationJsonLd = {
   email: siteConfig.links.email,
   address: {
     "@type": "PostalAddress",
+    streetAddress: siteConfig.address.street,
+    postalCode: siteConfig.address.zip,
     addressLocality: siteConfig.address.city,
+    addressRegion: "Актюбинская область",
     addressCountry: "KZ",
   },
-  areaServed: ["KZ", "Актобе"],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "09:00",
+      closes: "22:00",
+    },
+  ],
+  areaServed: [
+    { "@type": "City", name: "Актобе" },
+    { "@type": "AdministrativeArea", name: "Актюбинская область" },
+    { "@type": "Country", name: "Казахстан" },
+  ],
+  knowsAbout: ["Разработка сайтов в Актобе", "Лендинги", "Интернет-магазины", "CRM-системы", "Чат-боты"],
   sameAs: [siteConfig.social.instagram, siteConfig.links.telegram],
 }
 

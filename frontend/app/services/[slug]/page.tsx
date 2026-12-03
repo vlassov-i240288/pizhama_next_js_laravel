@@ -35,16 +35,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  const metaTitle = "metaTitle" in service ? service.metaTitle : service.title
+  const metaDescription = "metaDescription" in service ? service.metaDescription : service.description
+
   return {
-    title: service.title,
-    description: service.description,
+    title: metaTitle,
+    description: metaDescription,
     keywords: [service.title, ...service.features],
     alternates: {
       canonical: `${siteConfig.url}/services/${slug}`,
     },
     openGraph: {
-      title: `${service.title} | ${siteConfig.name}`,
-      description: service.description,
+      title: `${metaTitle} | ${siteConfig.name}`,
+      description: metaDescription,
       url: `${siteConfig.url}/services/${slug}`,
       images: [`/og?title=${encodeURIComponent(service.title)}&label=${encodeURIComponent("Услуги")}`],
     },
