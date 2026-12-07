@@ -5,6 +5,8 @@ export const siteConfig = {
   links: {
     telegram: "https://t.me/Vlassov_I",
     whatsapp: "https://wa.me/77715552208",
+    // Кнопка «Протестировать ИИ-бота»: чат с ботом с готовым первым сообщением
+    botDemo: "https://wa.me/77715552208?text=" + encodeURIComponent("Здравствуйте! Хочу протестировать ИИ-администратора"),
     email: "info@pizhama.kz",
     phone: "+77019204449",
   },

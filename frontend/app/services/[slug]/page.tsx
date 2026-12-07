@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Check, Globe, Database, Brain, MessageSquare } from "lucide-react"
+import { ArrowLeft, ArrowRight, Check, Globe, Database, Brain, MessageSquare, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { services, caseStudies, siteConfig } from "@/lib/site-config"
 import { ContactForm } from "@/components/sections/contact-form"
@@ -135,6 +135,14 @@ export default async function ServicePage({ params }: Props) {
                   Смотреть кейсы
                 </Link>
               </Button>
+              {service.id === "ai-chatbots" && (
+                <Button size="lg" variant="outline" className="gap-2" asChild>
+                  <a href={siteConfig.links.botDemo} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-5 w-5" />
+                    Протестировать ИИ-бота
+                  </a>
+                </Button>
+              )}
             </div>
 
             {/* Technologies */}

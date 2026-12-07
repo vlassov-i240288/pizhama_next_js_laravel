@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { ArrowRight, Bot, Zap, TrendingUp, Shield, Clock, Users } from "lucide-react"
+import { ArrowRight, Bot, Zap, TrendingUp, Shield, Clock, Users, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { siteConfig } from "@/lib/site-config"
 
 const features = [
   {
@@ -116,6 +117,12 @@ export function AISolutionsSection() {
                 <Link href="/contacts">
                   Получить консультацию
                 </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="gap-2" asChild>
+                <a href={siteConfig.links.botDemo} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-5 w-5" />
+                  Протестировать ИИ-бота
+                </a>
               </Button>
             </motion.div>
           </div>
