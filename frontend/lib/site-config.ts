@@ -4,7 +4,7 @@ export const siteConfig = {
   url: "https://pizhama.kz",
   links: {
     telegram: "https://t.me/Vlassov_I",
-    whatsapp: "https://wa.me/77019204449",
+    whatsapp: "https://wa.me/77715552208",
     email: "info@pizhama.kz",
     phone: "+77019204449",
   },
