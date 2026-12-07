@@ -10,13 +10,13 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import Link from "next/link"
 
 // Base prices in tenge and base duration in weeks for an average project.
-// TODO(owner): align with the real price list before publishing.
 const projectTypes = [
   { id: "landing", name: "Лендинг", basePrice: 70000, baseWeeks: 0.5 },
   { id: "corporate", name: "Корпоративный сайт", basePrice: 250000, baseWeeks: 4 },
   { id: "ecommerce", name: "Интернет-магазин", basePrice: 500000, baseWeeks: 8 },
   { id: "chatbot", name: "Чат-бот", basePrice: 150000, baseWeeks: 2 },
-  { id: "crm", name: "CRM / ERP система", basePrice: 1200000, baseWeeks: 12 },
+  { id: "mini-crm", name: "Мини-CRM и автоматизация", basePrice: 300000, baseWeeks: 4 },
+  { id: "crm", name: "CRM / ERP под ключ", basePrice: 1200000, baseWeeks: 12 },
   { id: "ai", name: "AI решение", basePrice: 600000, baseWeeks: 6 },
   { id: "marketplace", name: "Маркетплейс", basePrice: 2500000, baseWeeks: 16 },
 ]
