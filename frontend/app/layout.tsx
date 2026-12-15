@@ -114,6 +114,10 @@ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNo
 ym(${yandexMetrikaId}, "init", { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });`}
               </Script>
             )}
+            {/* Metricool tracker */}
+            <Script id="metricool" strategy="afterInteractive">
+              {`function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"fd6a2de347c3fa6c34f987cce570aa08"})});`}
+            </Script>
           </>
         )}
         <link rel="icon" href="/ico_pizhama.png" type="image/png" sizes="any" />
