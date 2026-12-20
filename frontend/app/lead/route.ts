@@ -100,7 +100,8 @@ function sendMail(to: string, from: string, subject: string, text: string, html:
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown"
+  // Behind Cloudflare the visitor IP comes in cf-connecting-ip (x-real-ip would be a Cloudflare edge IP)
+  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown"
   if (isRateLimited(ip)) {
     return Response.json({ status: "too_many_requests" }, { status: 429 })
   }
