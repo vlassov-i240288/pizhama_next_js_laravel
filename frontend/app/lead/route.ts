@@ -7,7 +7,7 @@ import nodemailer from "nodemailer"
 // Mail is DKIM-signed for pizhama.kz (selector "site") when LEAD_DKIM_PRIVATE_KEY (base64 PEM) is set, so it passes DMARC.
 
 const FIELDS = ["service", "budget", "description", "name", "company", "phone", "source"] as const
-type Lead = Partial<Record<(typeof FIELDS)[number], string>> & { created_at: string; ip: string }
+type Lead = Partial<Record<(typeof FIELDS)[number], string>> & { created_at: string; ip: string; spam?: boolean }
 
 const LEADS_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "data")
 const LEADS_FILE = path.join(LEADS_DIR, "leads.jsonl")
@@ -49,6 +49,16 @@ function normalizePhone(phone: string) {
   if (digits.length === 11 && digits.startsWith("8")) digits = "7" + digits.slice(1)
   if (digits.length === 10) digits = "7" + digits
   return digits
+}
+
+// Spam filter: since Dec 2026 fake leads come from Russian mobiles (+7 9xx) asking to write to WhatsApp/Max.
+// Kazakhstan numbers are +7 6xx / +7 7xx; other +7 numbers (Russia) are treated as spam.
+// Spam is still saved to leads.jsonl with spam: true, but no email is sent and the sender sees a normal "ok".
+function isSpam(lead: Lead) {
+  const digits = lead.phone ? normalizePhone(lead.phone) : ""
+  if (digits.length === 11 && digits.startsWith("7") && !/^7[67]/.test(digits)) return true
+  if (lead.description && /(\+7|\b8)\(?9\d\d\)?\d{7}/.test(lead.description.replace(/[\s-]/g, ""))) return true
+  return false
 }
 
 const escapeHtml = (text: string) =>
@@ -110,6 +120,7 @@ export async function POST(request: Request) {
   if (!lead.phone && !lead.name) {
     return Response.json({ status: "empty" }, { status: 422 })
   }
+  if (isSpam(lead)) lead.spam = true
 
   try {
     await mkdir(LEADS_DIR, { recursive: true })
@@ -119,7 +130,9 @@ export async function POST(request: Request) {
   }
 
   const to = process.env.LEAD_NOTIFY_EMAIL
-  if (to) {
+  if (lead.spam) {
+    console.warn("lead: spam filtered, email skipped", lead.phone)
+  } else if (to) {
     try {
       const from = process.env.LEAD_FROM_EMAIL ?? "leads@pizhama.kz"
       await sendMail(to, from, `Заявка: ${lead.name ?? lead.phone}`, buildText(lead), buildHtml(lead))
